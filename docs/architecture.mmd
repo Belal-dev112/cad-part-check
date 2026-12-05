@@ -1,0 +1,46 @@
+flowchart TB
+  subgraph IN[1 Inputs]
+    CAD["3D CAD: STEP / GLB<br/>nominal poses, dimensions,<br/>tolerances, datums"]
+    CAM["Capture station<br/>calibrated cameras, fixed lights,<br/>optional depth scanner"]
+  end
+  subgraph PREP[2 Preparation]
+    REF["CAD service<br/>per-part mesh, feature list,<br/>tolerance table"]
+    IMG["Image service<br/>undistort, quality check,<br/>3D point cloud if available"]
+  end
+  subgraph ALIGN[3 Alignment]
+    POSE["Pose estimation<br/>coarse: fiducials / keypoints<br/>fine: render and compare on datums"]
+    REN["Renderer<br/>expected mask, depth, edges<br/>at the estimated pose"]
+  end
+  subgraph PERC[4 Perception]
+    PRES["Presence check<br/>(Problem 1)"]
+    SEG["Part segmentation<br/>and part-type check"]
+  end
+  subgraph MEAS[5 Measurement]
+    LOC["Location<br/>position and angle error"]
+    DIM["Dimensions<br/>diameter, width, length, height"]
+    UNC["Uncertainty estimate"]
+  end
+  subgraph OUT[6 Decision and feedback]
+    DEC{"Tolerance<br/>decision"}
+    REP["Report and dashboard<br/>overlay, deviations, history"]
+    HUM["Human review"]
+  end
+  CAD --> REF
+  CAM --> IMG
+  REF --> POSE
+  IMG --> POSE
+  POSE --> REN
+  REN --> PRES
+  IMG --> PRES
+  PRES -->|present parts| SEG
+  PRES -->|absent| DEC
+  SEG --> LOC
+  SEG --> DIM
+  LOC --> UNC
+  DIM --> UNC
+  REF -->|tolerances| DEC
+  UNC --> DEC
+  DEC -->|pass or fail| REP
+  DEC -->|borderline| HUM
+  HUM --> REP
+  HUM -.->|corrected labels| SEG

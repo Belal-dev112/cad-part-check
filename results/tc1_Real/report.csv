@@ -1,0 +1,14 @@
+name,value,status,reason,score,detail_ratio,color_diff,pixels,shift,scale
+box,1,PRESENT,outline found,0.802,,,680532,"[0, 0]",1.0
+washer (top_left),2,PRESENT,outline found and looks like identical parts,0.53,0.77,7.6,6011,"[-4, 0]",1.025
+washer (top_right),3,PRESENT,outline found and looks like identical parts,0.771,0.92,7.1,6437,"[-3, 1]",1.025
+washer (centre),4,PRESENT,outline found and looks like identical parts,0.598,1.09,4.2,4802,"[-2, -1]",0.975
+washer (bottom_left),5,PRESENT,outline found and looks like identical parts,0.657,0.85,4.2,4040,"[0, 2]",0.975
+washer (bottom_right),6,PRESENT,outline found and looks like identical parts,0.538,1.09,4.2,3901,"[6, 4]",0.975
+bolt_head (top_left),7,PRESENT,outline found and looks like identical parts,0.453,0.81,19.9,8071,"[-12, 2]",0.95
+bolt_head (top_right),8,PRESENT,outline found and looks like identical parts,0.519,1.12,14.9,7444,"[9, 4]",0.95
+bolt_head (centre),9,PRESENT,outline found and looks like identical parts,0.62,1.22,8.3,5927,"[-7, 4]",0.95
+bolt_head (bottom_left),10,PRESENT,outline found and looks like identical parts,0.59,0.75,9.9,4840,"[1, 2]",0.975
+bolt_head (bottom_right),11,PRESENT,outline found and looks like identical parts,0.447,1.02,8.5,4737,"[7, 3]",1.025
+inner_nut_and_stud,12,PRESENT,outline found,0.538,,,3132,"[-1, 1]",1.05
+left_side_bolt_sliver,13,NOT_VISIBLE,hidden or too thin to verify in this view,,,,687,,

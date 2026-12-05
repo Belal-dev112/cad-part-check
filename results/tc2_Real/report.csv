@@ -1,0 +1,9 @@
+name,value,status,reason,score,detail_ratio,color_diff,pixels,shift,scale
+box,1,PRESENT,outline found,0.789,,,782773,"[-3, 2]",1.0
+side_cover_plate,2,PRESENT,outline found,0.868,,,253880,"[0, 0]",1.0
+bolt (top_side_edge),3,PRESENT,outline found,0.774,,,2292,"[-4, -4]",1.0
+bolt (top_left),4,ABSENT,region is flat compared with identical parts,0.455,0.43,8.8,5853,"[4, -7]",0.95
+bolt (top_right),5,ABSENT,region is flat compared with identical parts,0.37,0.55,7.7,6015,"[10, 2]",0.95
+bolt (bottom_right),6,PRESENT,outline found,0.948,,,5424,"[4, 10]",0.95
+bolt (bottom_left),7,PRESENT,outline found,0.894,,,5565,"[-1, 7]",0.95
+bolt (bottom_side_edge),8,PRESENT,outline found,0.565,,,1930,"[0, -1]",1.05

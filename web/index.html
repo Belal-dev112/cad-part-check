@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD Part Check &amp; Metrology Inspector</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">CAD</div>
+      <div>
+        <h1>CAD Part Check &amp; Metrology Inspector</h1>
+        <p class="subtitle">Problem 1: Part Presence Verification &nbsp;|&nbsp; Problem 2: Calibrated Location &amp; Dimension Verification</p>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-mode="problem1" role="tab" aria-selected="true">
+        Problem 1: Presence Check
+      </button>
+      <button class="mode-tab" data-mode="problem2" role="tab" aria-selected="false">
+        Problem 2: Location &amp; Dimensions
+      </button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Input Controls -->
+    <aside class="panel input-panel">
+      <!-- Problem 1 Form -->
+      <section id="panel-problem1" class="mode-panel active">
+        <div class="panel-header">
+          <h2>Inputs (Problem 1)</h2>
+          <span class="badge-hint">CAD + Mask + JSON + Real</span>
+        </div>
+
+        <div class="field-group">
+          <label for="p1-preset">Sample Preset <span class="muted">(optional fallback for un-uploaded files)</span></label>
+          <select id="p1-preset"></select>
+        </div>
+
+        <div id="p1-batch-drop" class="batch-dropzone" tabindex="0">
+          <input id="p1-batch-input" type="file" multiple accept="image/*,.json,.bmp" hidden />
+          <div class="drop-icon">&#8682;</div>
+          <div>
+            <strong>Drop all 4 files together</strong> or <span class="link-like">browse folder/files</span>
+            <div class="muted small">Auto-matches <code>*_CAD.*</code>, <code>*_Mask.*</code>, <code>*_PartNamesToPixelMap.json</code>, <code>*_Real.*</code></div>
+          </div>
+        </div>
+
+        <div class="file-slots">
+          <div class="file-slot">
+            <label for="p1-cad">1. CAD Image <code>&lt;&gt;_CAD.png</code></label>
+            <input id="p1-cad" type="file" accept="image/*,.bmp" />
+            <div id="p1-cad-status" class="file-status"></div>
+          </div>
+          <div class="file-slot">
+            <label for="p1-mask">2. Stencil Mask <code>&lt;&gt;_Mask.png / .bmp</code></label>
+            <input id="p1-mask" type="file" accept="image/*,.bmp" />
+            <div id="p1-mask-status" class="file-status"></div>
+          </div>
+          <div class="file-slot">
+            <label for="p1-json">3. Part Map JSON <code>&lt;&gt;_PartNamesToPixelMap.json</code></label>
+            <input id="p1-json" type="file" accept=".json,application/json" />
+            <div id="p1-json-status" class="file-status"></div>
+          </div>
+          <div class="file-slot">
+            <label for="p1-real">4. Real Photo <code>&lt;&gt;_Real.jpeg</code></label>
+            <input id="p1-real" type="file" accept="image/*,.bmp" />
+            <div id="p1-real-status" class="file-status"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="p1-run" class="btn-primary">Run Presence Check</button>
+          <button id="p1-clear" class="btn-secondary" type="button">Clear Uploads</button>
+        </div>
+      </section>
+
+      <!-- Problem 2 Form -->
+      <section id="panel-problem2" class="mode-panel">
+        <div class="panel-header">
+          <h2>Inputs (Problem 2)</h2>
+          <span class="badge-hint">3D Spec + Calib + Photo</span>
+        </div>
+
+        <div class="field-group">
+          <label for="p2-preset">Sample Preset <span class="muted">(optional fallback for un-uploaded files)</span></label>
+          <select id="p2-preset"></select>
+        </div>
+
+        <div id="p2-batch-drop" class="batch-dropzone" tabindex="0">
+          <input id="p2-batch-input" type="file" multiple accept="image/*,.json" hidden />
+          <div class="drop-icon">&#8682;</div>
+          <div>
+            <strong>Drop Problem 2 files together</strong> or <span class="link-like">browse files</span>
+            <div class="muted small">Auto-matches <code>cad_spec*.json</code>, <code>*calib*.json</code>, and inspection photo</div>
+          </div>
+        </div>
+
+        <div class="file-slots">
+          <div class="file-slot">
+            <label for="p2-cad-spec">1. 3D CAD Assembly Spec <code>cad_spec.json</code></label>
+            <input id="p2-cad-spec" type="file" accept=".json,application/json" />
+            <div id="p2-cad-spec-status" class="file-status"></div>
+          </div>
+          <div class="file-slot">
+            <label for="p2-calib">2. Camera Calibration <code>camera_calib.json</code></label>
+            <input id="p2-calib" type="file" accept=".json,application/json" />
+            <div id="p2-calib-status" class="file-status"></div>
+          </div>
+          <div class="file-slot">
+            <label for="p2-image">3. Inspection Photo <code>*.png / *.jpg</code></label>
+            <input id="p2-image" type="file" accept="image/*" />
+            <div id="p2-image-status" class="file-status"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="p2-run" class="btn-primary">Run Location &amp; Dimension Check</button>
+          <button id="p2-clear" class="btn-secondary" type="button">Clear Uploads</button>
+        </div>
+      </section>
+
+      <!-- Session Run History -->
+      <section class="history-box">
+        <h3>Recent Runs</h3>
+        <div id="run-history" class="history-list">
+          <p class="muted small">No runs yet. Select a preset or upload files and click Run.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Column: Results Dashboard -->
+    <section class="panel output-panel">
+      <div id="error-banner" class="error-banner hidden"></div>
+      <div id="loading-bar" class="loading-bar hidden">
+        <div class="spinner"></div>
+        <span>Processing images and running inspection pipeline...</span>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-card">
+          <h2>Ready to Inspect</h2>
+          <p>
+            Upload your own <code>&lt;&gt;_CAD.png</code>, <code>&lt;&gt;_Mask.png</code>,
+            <code>&lt;&gt;_PartNamesToPixelMap.json</code>, and <code>&lt;&gt;_Real.jpeg</code> files
+            on the left — or choose a built-in preset and run immediately.
+          </p>
+          <p class="muted small">
+            Tip: You can pick a preset for CAD/Mask/JSON and upload only a new Real photo to test extra shots quickly.
+          </p>
+        </div>
+      </div>
+
+      <div id="results-view" class="hidden">
+        <div class="results-top">
+          <div>
+            <h2 id="res-title">Inspection Results</h2>
+            <p id="res-meta" class="muted small"></p>
+          </div>
+          <div class="downloads">
+            <a id="dl-csv" class="btn-secondary btn-sm" download="report.csv">Download CSV</a>
+            <a id="dl-json" class="btn-secondary btn-sm" download="report.json">Download JSON</a>
+          </div>
+        </div>
+
+        <div id="kpi-grid" class="kpi-grid"></div>
+
+        <div class="visuals-card">
+          <div id="image-tabs" class="image-tabs"></div>
+          <div class="image-stage">
+            <img id="stage-img" src="" alt="Inspection output overlay" />
+          </div>
+          <div class="muted small stage-hint">Click image to open full-resolution lightbox</div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Part Breakdown</h3>
+            <div id="status-filters" class="filter-pills"></div>
+          </div>
+          <div class="table-wrap">
+            <table id="parts-table">
+              <thead id="parts-thead"></thead>
+              <tbody id="parts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Full resolution preview" />
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
